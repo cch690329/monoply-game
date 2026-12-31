@@ -14,57 +14,24 @@
       font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 45%, #dcfce7 100%);
       min-height: 100vh;
-      min-height: 100dvh;
       margin: 0;
       overflow-x: hidden;
       color: #1f2937;
     }
 
-    body.in-game {
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    body.in-game > header {
-      flex-shrink: 0;
-      width: 100%;
-    }
-    body.in-game > #gameScreen {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .game-layout {
-      flex: 1;
-      min-height: 0;
-      height: 100%;
-    }
-
+    /* 8x8 棋盤格 */
     .board-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
       grid-template-rows: repeat(8, minmax(0, 1fr));
-      gap: clamp(2px, 0.5vmin, 4px);
+      gap: 4px;
       aspect-ratio: 1 / 1;
-      width: min(100%, 760px, calc(100vh - 96px));
-      width: min(100%, 760px, calc(100dvh - 96px));
-      max-height: 100%;
+      width: 100%;
+      max-width: 760px;
       background: #fffbeb;
-      padding: clamp(4px, 0.7vmin, 6px);
+      padding: 6px;
       border-radius: 18px;
       box-shadow: 0 14px 35px rgba(15, 23, 42, 0.16), inset 0 0 0 3px #f59e0b;
-    }
-
-    @media (orientation: portrait) and (max-width: 1023px) {
-      .board-grid {
-        width: min(100%, 760px, calc(100vh - 280px));
-        width: min(100%, 760px, calc(100dvh - 280px));
-      }
     }
 
     .board-center {
@@ -76,10 +43,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(6px, 1.2vmin, 10px);
-      gap: clamp(4px, 0.8vmin, 8px);
+      padding: 10px;
       overflow: hidden;
-      min-height: 0;
       position: relative;
     }
 
@@ -111,7 +76,7 @@
 
     .tile-header {
       width: 100%;
-      font-size: clamp(8px, 1.05vmin, 12px);
+      font-size: clamp(9px, 1.05vw, 12px);
       font-weight: 800;
       line-height: 1.15;
       padding: 2px 1px;
@@ -123,15 +88,15 @@
     }
 
     .tile-name {
-      font-size: clamp(8px, 1.2vmin, 13px);
+      font-size: clamp(9px, 1.1vw, 13px);
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.15;
       color: #0f172a;
       margin-top: 1px;
     }
 
     .tile-price {
-      font-size: clamp(7px, 0.95vmin, 11px);
+      font-size: clamp(8px, 0.9vw, 11px);
       font-weight: 700;
       color: #475569;
     }
@@ -150,11 +115,12 @@
     .tile-houses {
       display: flex;
       gap: 1px;
-      font-size: clamp(7px, 0.85vmin, 10px);
+      font-size: clamp(8px, 0.85vw, 10px);
       line-height: 1;
-      min-height: 9px;
+      min-height: 10px;
     }
 
+    /* 玩家棋子 */
     .tokens-layer {
       position: absolute;
       inset: 0;
@@ -168,14 +134,14 @@
       z-index: 10;
     }
     .player-token {
-      width: clamp(16px, 2.2vmin, 26px);
-      height: clamp(16px, 2.2vmin, 26px);
+      width: clamp(18px, 2.2vw, 26px);
+      height: clamp(18px, 2.2vw, 26px);
       border-radius: 50%;
       border: 2px solid #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(10px, 1.3vmin, 15px);
+      font-size: clamp(11px, 1.3vw, 15px);
       box-shadow: 0 2px 5px rgba(0,0,0,0.35);
       transition: transform 0.12s ease;
     }
@@ -189,26 +155,26 @@
       to { transform: translateY(-4px) scale(1.15); }
     }
 
+    /* 骰子動畫 */
     .dice-box {
-      width: clamp(72px, 12vmin, 132px);
-      height: clamp(72px, 12vmin, 132px);
-      border-radius: clamp(14px, 2.2vmin, 26px);
+      width: 140px;
+      height: 140px;
+      border-radius: 26px;
       background: linear-gradient(145deg, #ffffff, #f8fafc);
-      border: clamp(2.5px, 0.4vmin, 4px) solid #334155;
-      box-shadow: 0 clamp(5px, 0.9vmin, 10px) 0 #334155, 0 12px 24px rgba(0,0,0,0.22), inset 0 4px 10px rgba(255,255,255,0.95);
+      border: 4px solid #334155;
+      box-shadow: 0 10px 0 #334155, 0 16px 28px rgba(0,0,0,0.25), inset 0 4px 10px rgba(255,255,255,0.95);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      padding: clamp(8px, 1.4vmin, 16px);
-      gap: clamp(3px, 0.5vmin, 6px);
+      padding: 16px;
+      gap: 6px;
       align-items: center;
       justify-items: center;
       transition: transform 0.1s;
-      flex-shrink: 0;
     }
     .dice-pip {
-      width: clamp(12px, 2.2vmin, 25px);
-      height: clamp(12px, 2.2vmin, 25px);
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #1e293b;
       box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
@@ -218,8 +184,8 @@
       box-shadow: inset 0 2px 4px rgba(127,29,29,0.45);
     }
     .dice-pip.pip-one {
-      width: clamp(18px, 3.2vmin, 36px);
-      height: clamp(18px, 3.2vmin, 36px);
+      width: 38px;
+      height: 38px;
     }
     .dice-rolling {
       animation: diceSpin 0.15s linear infinite;
@@ -230,6 +196,7 @@
       100% { transform: rotate(-14deg) scale(1.06); }
     }
 
+    /* 鈔票與硬幣視覺化（放大清晰版） */
     .bill-card {
       display: inline-flex;
       align-items: center;
@@ -265,6 +232,7 @@
     .coin-5 { background: linear-gradient(135deg, #cbd5e1, #64748b); color: #fff; }
     .coin-1 { background: linear-gradient(135deg, #fdba74, #c2410c); color: #fff; }
 
+    /* 按鈕立體感 */
     .btn-game {
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
@@ -276,31 +244,29 @@
       cursor: not-allowed;
     }
 
+    /* 細捲軸 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
   </style>
 </head>
-<body class="p-1.5 sm:p-2.5">
-
-  <!-- 除錯護欄：若發生 JS 錯誤會直接顯示在頂端，不靜默失效 -->
-  <div id="debugErrorBanner" class="hidden max-w-7xl mx-auto mb-2 p-2 rounded-xl bg-red-600 text-white text-xs font-bold shadow"></div>
+<body class="p-2 sm:p-3">
 
   <!-- 頂部工具列 -->
-  <header class="max-w-7xl mx-auto mb-1.5 sm:mb-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 bg-white/90 backdrop-blur rounded-2xl px-3 py-1.5 sm:py-2 shadow-md border border-amber-200">
+  <header class="max-w-7xl mx-auto mb-2 flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur rounded-2xl px-3 py-2 shadow-md border border-amber-200">
     <div class="flex items-center gap-2">
-      <span class="text-xl sm:text-2xl">🇹🇼</span>
+      <span class="text-2xl">🇹🇼</span>
       <div>
-        <h1 class="text-sm sm:text-lg font-black text-slate-800 leading-tight">台灣大富翁：寓教於樂版</h1>
+        <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">台灣大富翁：寓教於樂版</h1>
         <p class="text-[11px] text-slate-500 font-medium hidden sm:block">認識台灣城市、國道、名產景點與貨幣換算</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
       <span id="statusBadge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300"></span>
-      <button id="btnMusicToggle" type="button" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300">🎵 音樂：開</button>
-      <button id="btnSfxToggle" type="button" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300">🔊 音效：開</button>
-      <button id="btnSaveLoadOpen" type="button" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300">💾 存/讀檔</button>
-      <button id="btnNewGameHeader" type="button" class="hidden btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300">🔄 新遊戲</button>
+      <button id="btnMusicToggle" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300">🎵 音樂：開</button>
+      <button id="btnSfxToggle" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300">🔊 音效：開</button>
+      <button id="btnSaveLoadOpen" class="btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300">💾 存/讀檔</button>
+      <button id="btnNewGameHeader" class="hidden btn-game text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300">🔄 新遊戲</button>
     </div>
   </header>
 
@@ -314,50 +280,55 @@
       <p class="text-sm text-slate-600 mt-1">先設定玩家人數、台灣代表人物與遊戲模式，就可以出發囉！</p>
     </div>
 
+    <!-- 若有自動存檔，提示可直接繼續 -->
     <div id="autoSaveBanner" class="hidden mb-4 p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">
       <div class="text-sm text-emerald-900 font-bold" id="autoSaveBannerText">發現上次的自動存檔！</div>
-      <button id="btnResumeAutoSave" type="button" class="btn-game px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow">
+      <button id="btnResumeAutoSave" class="btn-game px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow">
         ▶️ 讀取存檔繼續遊戲
       </button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+      <!-- 人數與模式設定 -->
       <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
         <div>
           <label class="block text-sm font-black text-slate-700 mb-1.5">👥 遊玩人數（2～5 人）</label>
           <div class="grid grid-cols-4 gap-2" id="playerCountBtns">
-            <button type="button" data-count="2" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">2 人</button>
-            <button type="button" data-count="3" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">3 人</button>
-            <button type="button" data-count="4" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">4 人</button>
-            <button type="button" data-count="5" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">5 人</button>
+            <button data-count="2" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">2 人</button>
+            <button data-count="3" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">3 人</button>
+            <button data-count="4" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">4 人</button>
+            <button data-count="5" class="cnt-btn py-2 rounded-xl font-black border-2 text-sm">5 人</button>
           </div>
         </div>
 
         <div>
           <label class="block text-sm font-black text-slate-700 mb-1.5">⏱️ 遊戲模式</label>
           <div class="grid grid-cols-3 gap-2" id="modeBtns">
-            <button type="button" data-mode="rounds" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">🏁 回合制</button>
-            <button type="button" data-mode="time" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">⏰ 時間制</button>
-            <button type="button" data-mode="endless" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">♾️ 無止盡</button>
+            <button data-mode="rounds" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">🏁 回合制</button>
+            <button data-mode="time" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">⏰ 時間制</button>
+            <button data-mode="endless" class="mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm">♾️ 無止盡</button>
           </div>
         </div>
 
-        <div id="modeSubOptionBox" class="p-2.5 rounded-xl bg-white border border-slate-200"></div>
+        <div id="modeSubOptionBox" class="p-2.5 rounded-xl bg-white border border-slate-200">
+          <!-- 動態產生 回合數 / 分鐘數 -->
+        </div>
 
         <div>
           <label class="block text-sm font-black text-slate-700 mb-1.5">💰 初始現金</label>
           <div class="grid grid-cols-3 gap-2" id="cashBtns">
-            <button type="button" data-cash="2000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$2,000</button>
-            <button type="button" data-cash="3000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$3,000</button>
-            <button type="button" data-cash="5000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$5,000</button>
+            <button data-cash="2000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$2,000</button>
+            <button data-cash="3000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$3,000</button>
+            <button data-cash="5000" class="cash-btn py-2 rounded-xl font-black border-2 text-sm">$5,000</button>
           </div>
         </div>
       </div>
 
+      <!-- 玩家名稱與隨機代表人物 -->
       <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
         <div class="flex items-center justify-between mb-2">
           <label class="text-sm font-black text-amber-900">🌟 玩家與台灣代表人物</label>
-          <button id="btnRerollChars" type="button" class="btn-game text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 shadow-sm">
+          <button id="btnRerollChars" class="btn-game text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 shadow-sm">
             🎲 重新隨機分配
           </button>
         </div>
@@ -366,11 +337,12 @@
     </div>
 
     <div class="flex flex-wrap justify-center gap-3">
-      <button id="btnStartGame" type="button" class="btn-game px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-lg font-black shadow-lg border-b-4 border-indigo-900">
+      <button id="btnStartGame" class="btn-game px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-lg font-black shadow-lg border-b-4 border-indigo-900">
         🚀 開始環島冒險！
       </button>
     </div>
 
+    <!-- 區域色系圖例 -->
     <div class="mt-5 pt-3 border-t border-slate-200 flex flex-wrap justify-center gap-2 text-xs font-bold">
       <span class="px-2.5 py-1 rounded-lg text-white" style="background:#1e3a8a;">北部（深藍）</span>
       <span class="px-2.5 py-1 rounded-lg text-white" style="background:#4b5563;">中部（灰）</span>
@@ -384,55 +356,61 @@
 
   <!-- ==================== 遊戲主畫面 ==================== -->
   <main id="gameScreen" class="hidden max-w-7xl mx-auto">
-    <div class="game-layout flex flex-col lg:flex-row gap-2 sm:gap-3 items-center lg:items-start justify-center">
+    <div class="flex flex-col lg:flex-row gap-3 items-start justify-center">
 
-      <div class="w-full lg:flex-1 flex justify-center items-center min-h-0 max-h-full">
+      <!-- 左側：8x8 棋盤 -->
+      <div class="w-full lg:flex-1 flex justify-center">
         <div id="boardGrid" class="board-grid">
+          <!-- 中間操作資訊區 -->
           <div class="board-center">
-            <div class="shrink-0 flex flex-wrap items-center justify-between gap-1.5 bg-white/90 rounded-xl p-1.5 sm:p-2 shadow-sm border border-sky-200">
+            <!-- 頂部：當前回合玩家資訊 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 rounded-xl p-2 shadow-sm border border-sky-200">
               <div class="flex items-center gap-2 min-w-0">
-                <div id="centerAvatar" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-lg sm:text-2xl border-2 border-white shadow shrink-0"></div>
+                <div id="centerAvatar" class="w-10 h-10 rounded-full flex items-center justify-center text-2xl border-2 border-white shadow"></div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span id="centerPlayerName" class="font-black text-xs sm:text-base text-slate-800 truncate">玩家1</span>
-                    <span id="centerCharBadge" class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"></span>
+                    <span id="centerPlayerName" class="font-black text-sm sm:text-base text-slate-800 truncate">玩家1</span>
+                    <span id="centerCharBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"></span>
                   </div>
-                  <div id="centerSkillText" class="text-[9px] sm:text-xs text-slate-600 font-medium truncate max-w-[160px] sm:max-w-[260px]"></div>
+                  <div id="centerSkillText" class="text-[10px] sm:text-xs text-slate-600 font-medium truncate max-w-[200px] sm:max-w-[280px]"></div>
                 </div>
               </div>
-              <div class="text-right shrink-0">
-                <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">目前現金</div>
-                <div id="centerCash" class="text-sm sm:text-lg font-black text-emerald-700">$3,000</div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-500 font-bold">目前現金</div>
+                <div id="centerCash" class="text-base sm:text-lg font-black text-emerald-700">$3,000</div>
               </div>
             </div>
 
-            <div class="shrink-0 flex flex-col items-center justify-center gap-1.5 sm:gap-2 my-0.5">
-              <div class="flex items-center gap-3 sm:gap-4">
+            <!-- 中間：擲骰子與提示訊息 -->
+            <div class="flex-1 flex flex-col items-center justify-center gap-2 my-1">
+              <div class="flex items-center gap-4">
                 <div id="diceDisplay" class="dice-box" aria-label="骰子"></div>
-                <button id="btnRollDice" type="button" class="btn-game px-4 sm:px-5 py-2.5 sm:py-3.5 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 font-black text-sm sm:text-lg shadow-lg border-b-4 border-amber-700">
+                <button id="btnRollDice" class="btn-game px-5 py-3.5 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 font-black text-base sm:text-lg shadow-lg border-b-4 border-amber-700">
                   擲骰子前進
                 </button>
               </div>
-              <div id="gameMessage" class="w-full max-w-md text-center text-[11px] sm:text-sm font-bold text-slate-700 bg-white/85 rounded-xl px-2.5 py-1 border border-slate-200 min-h-[28px] sm:min-h-[34px] flex items-center justify-center">
+              <div id="gameMessage" class="w-full max-w-md text-center text-xs sm:text-sm font-bold text-slate-700 bg-white/85 rounded-xl px-3 py-1.5 border border-slate-200 min-h-[34px] flex items-center justify-center">
                 準備好了！請點擊「擲骰子前進」。
               </div>
             </div>
 
-            <div class="flex-1 min-h-[42px] max-h-24 bg-slate-900/90 text-slate-100 rounded-xl p-1.5 sm:p-2 overflow-y-auto text-[10px] sm:text-[11px] leading-snug space-y-1" id="gameLog"></div>
+            <!-- 底部：簡明紀錄log -->
+            <div class="bg-slate-900/90 text-slate-100 rounded-xl p-2 h-20 sm:h-24 overflow-y-auto text-[11px] leading-snug space-y-1" id="gameLog"></div>
           </div>
         </div>
       </div>
 
-      <aside class="w-full lg:w-80 xl:w-96 max-h-full overflow-y-auto space-y-2 shrink-0">
-        <div class="bg-white/95 rounded-2xl p-2 sm:p-3 shadow-md border border-slate-200">
-          <div class="flex items-center justify-between mb-1.5 sm:mb-2">
-            <h3 class="font-black text-xs sm:text-sm text-slate-800">👥 玩家狀態總覽</h3>
-            <span id="roundInfoText" class="text-[11px] sm:text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
+      <!-- 右側：所有玩家面板 + 持有資產 -->
+      <aside class="w-full lg:w-80 xl:w-96 space-y-2.5">
+        <div class="bg-white/95 rounded-2xl p-3 shadow-md border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-black text-sm text-slate-800">👥 玩家狀態總覽</h3>
+            <span id="roundInfoText" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
           </div>
-          <div id="playersPanel" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2"></div>
+          <div id="playersPanel" class="space-y-2"></div>
         </div>
 
-        <div class="hidden lg:block bg-white/95 rounded-2xl p-3 shadow-md border border-amber-200">
+        <div class="bg-white/95 rounded-2xl p-3 shadow-md border border-amber-200">
           <h3 class="font-black text-xs text-amber-900 mb-1.5">💡 快速小提示</h3>
           <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
             <li>點選地圖上任意一格，可查看詳細過路費與蓋房算式。</li>
@@ -445,7 +423,7 @@
     </div>
   </main>
 
-  <!-- ==================== 彈窗：貨幣收支明細 ==================== -->
+  <!-- ==================== 彈窗：貨幣收支明細 Toast（放大版＋較長停留） ==================== -->
   <div id="moneyModal" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-xl bg-white rounded-3xl shadow-2xl border-4 border-emerald-400 p-4">
     <div class="flex items-center justify-between gap-2 mb-2">
       <div id="moneyTitle" class="font-black text-base sm:text-lg text-slate-800">收支明細</div>
@@ -454,13 +432,13 @@
     <div id="moneyVisual" class="flex flex-wrap items-center gap-2.5 py-2"></div>
     <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100">
       <div id="moneySubtext" class="text-xs sm:text-sm text-slate-600 font-bold"></div>
-      <button id="btnCloseMoneyToast" type="button" class="btn-game shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs sm:text-sm">
+      <button id="btnCloseMoneyToast" class="btn-game shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs sm:text-sm">
         我知道了 (<span id="moneyCountdown">15</span>s)
       </button>
     </div>
   </div>
 
-  <!-- ==================== 彈窗：互動事件 ==================== -->
+  <!-- ==================== 彈窗：互動事件（買地 / 蓋房 / 高鐵 / 問答） ==================== -->
   <div id="actionModal" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-3">
     <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-300 w-full max-w-lg p-4 sm:p-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center gap-2 mb-2">
@@ -480,7 +458,7 @@
     <div class="bg-white rounded-3xl shadow-2xl border-4 border-violet-300 w-full max-w-md p-4">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-black text-violet-900">💾 存檔與讀檔（localStorage）</h3>
-        <button id="btnCloseSaveModal" type="button" class="text-slate-400 hover:text-slate-700 font-black text-xl px-2">✕</button>
+        <button id="btnCloseSaveModal" class="text-slate-400 hover:text-slate-700 font-black text-xl px-2">✕</button>
       </div>
       <div id="saveSlotsList" class="space-y-2.5"></div>
       <p class="text-[11px] text-slate-500 mt-3">※ 每回合結束都會自動存檔。你也可以隨時手動保存到 3 個槽位中。</p>
@@ -494,22 +472,16 @@
       <h3 class="text-2xl font-black text-slate-800">遊戲結束！</h3>
       <p id="endReasonText" class="text-sm font-bold text-slate-600 mt-1 mb-4"></p>
       <div id="rankingList" class="space-y-2 text-left mb-5"></div>
-      <button id="btnEndRestart" type="button" class="btn-game w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-base shadow-lg">
+      <button id="btnEndRestart" class="btn-game w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-base shadow-lg">
         🔄 返回開局設定再玩一次
       </button>
     </div>
   </div>
 
   <script>
-    // 全域錯誤護欄
-    window.addEventListener('error', (e) => {
-      const b = document.getElementById('debugErrorBanner');
-      if (b) {
-        b.classList.remove('hidden');
-        b.textContent = `程式執行異常（第 ${e.lineno} 行）：${e.message}`;
-      }
-    });
-
+    // =========================================================================
+    // 1. 音效與背景音樂系統 (Web Audio API 離線合成)
+    // =========================================================================
     const SoundEngine = (() => {
       let ctx = null;
       let musicEnabled = true;
@@ -598,6 +570,9 @@
       return { ensureCtx, startMusic, toggleMusic, toggleSfx, sfxDice, sfxStep, sfxCoin, sfxCorrect, sfxWrong };
     })();
 
+    // =========================================================================
+    // 2. 遊戲資料定義（8位人物、28格地圖、機會與命運題庫）
+    // =========================================================================
     const CHARACTERS = [
       { id: 'tai', name: '戴資穎', title: '羽球天后', emoji: '🏸', color: '#2563eb', skill: '擲出 6 點時，額外獲得 $100 體力獎金。' },
       { id: 'kuo', name: '郭婞淳', title: '舉重女神', emoji: '🏋️', color: '#dc2626', skill: '蓋房子享 9 折優惠（四捨五入）。' },
@@ -616,6 +591,7 @@
       east: { name: '東部', color: '#059669' }
     };
 
+    // 28 格地圖（0~27），對應 8x8 外圍
     const BOARD_TILES = [
       { id: 0, name: '起點/總統府', type: 'start', emoji: '🏛️', desc: '經過或停留領 $1,000' },
       { id: 1, name: '屏東', type: 'city', region: 'south', price: 300, baseRent: 100, houseCost: 150 },
@@ -647,6 +623,7 @@
       { id: 27, name: '台東', type: 'city', region: 'east', price: 360, baseRent: 120, houseCost: 170 }
     ];
 
+    // 機會題庫：台灣名產 3選1（15題）
     const CHANCE_QUIZ = [
       { q: '「太陽餅」最著名的產地是哪個城市？', opts: ['台中', '屏東', '宜蘭'], ans: 0, reward: 250, exp: '台中是太陽餅的發源地，餅皮酥脆內餡香甜。' },
       { q: '「新竹」哪兩樣特產最有名，合稱「新竹雙寶」？', opts: ['米粉、貢丸', '肉圓、鴨賞', '黑糖糕、釋迦'], ans: 0, reward: 250, exp: '新竹風大適合曬米粉，貢丸也Q彈有名！' },
@@ -665,6 +642,7 @@
       { q: '台灣有名的「珍珠奶茶」最早是由哪裡發明的？', opts: ['台中/台南', '台東', '基隆'], ans: 0, reward: 300, exp: '珍珠奶茶發源於台灣中部與南部，現在紅遍全世界！' }
     ];
 
+    // 命運題庫：台灣知名景點／簡單地理 3選1（15題）
     const FATE_QUIZ = [
       { q: '「高雄」屬於台灣的哪一個區域？', opts: ['北部', '中部', '南部'], ans: 2, reward: 250, exp: '高雄位於台灣南部，是南台灣最大的港口城市。' },
       { q: '「中彰投」三個縣市中，哪一個位於最南邊？', opts: ['台中', '彰化', '南投'], ans: 1, reward: 300, exp: '由北到南排列，彰化位於台中與雲林之間，整體在較南端。' },
@@ -683,24 +661,28 @@
       { q: '「國道 1 號」又稱為什麼高速公路？', opts: ['中山高速公路', '蔣渭水高速公路', '水沙連高速公路'], ans: 0, reward: 280, exp: '國道1號是中山高速公路，是台灣第一條高速公路。' }
     ];
 
+    // =========================================================================
+    // 3. 遊戲全域狀態與存檔 Key
+    // =========================================================================
     const SAVE_AUTO_KEY = 'tw_monopoly_autosave_v1';
     const SAVE_SLOT_PREFIX = 'tw_monopoly_slot_v1_';
 
     let setupState = {
       playerCount: 3,
-      mode: 'rounds',
-      roundsLimit: 20,
-      timeLimitMin: 20,
-      startCash: 3000,
+      mode: 'rounds',       // 'rounds' | 'time' | 'endless'
+      roundsLimit: 20,      // 20 | 40 | 60
+      timeLimitMin: 20,     // 15 | 30 | 45
+      startCash: 3000,      // 2000 | 3000 | 5000
       players: []
     };
 
-    let gameState = null;
+    let gameState = null; // 進行中的遊戲狀態
     let timerInterval = null;
-    let isBusy = false;
+    let isBusy = false; // 動畫/事件鎖定中
     let moneyToastTimer = null;
     let moneyCountdownInterval = null;
 
+    // 繪製傳統 6 面骰子點數（1、4 為紅色，2、3、5、6 為深黑色）
     const DICE_PIP_LAYOUT = {
       1: [5],
       2: [1, 9],
@@ -728,6 +710,7 @@
       el.setAttribute('aria-label', `骰子 ${v} 點`);
     }
 
+    // 貨幣面額拆解 (1000 / 500 / 100 / 50 / 10 / 5 / 1)
     function decomposeCurrency(amount) {
       let rem = Math.max(0, Math.round(amount));
       const denoms = [1000, 500, 100, 50, 10, 5, 1];
@@ -770,6 +753,7 @@
       document.getElementById('moneySubtext').textContent = note;
       el.classList.remove('hidden');
 
+      // 拉長顯示時間至 15 秒，並顯示倒數，也可手動按「我知道了」提前關閉
       clearTimeout(moneyToastTimer);
       clearInterval(moneyCountdownInterval);
       let leftSec = 15;
@@ -789,6 +773,7 @@
       }, 15200);
     }
 
+    // 工具：隨機打亂
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -808,6 +793,9 @@
       }
     }
 
+    // =========================================================================
+    // 4. 開局設定畫面邏輯
+    // =========================================================================
     function initSetupPlayers() {
       const picked = shuffle(CHARACTERS).slice(0, 5);
       setupState.players = Array.from({ length: 5 }, (_, i) => ({
@@ -823,23 +811,26 @@
     }
 
     function renderSetupScreen() {
+      // 人數按鈕樣式
       document.querySelectorAll('.cnt-btn').forEach(btn => {
         const active = Number(btn.dataset.count) === setupState.playerCount;
         btn.className = `cnt-btn py-2 rounded-xl font-black border-2 text-sm ${active ? 'bg-blue-600 text-white border-blue-700 shadow' : 'bg-white text-slate-700 border-slate-300'}`;
       });
 
+      // 模式按鈕樣式
       document.querySelectorAll('.mode-btn').forEach(btn => {
         const active = btn.dataset.mode === setupState.mode;
         btn.className = `mode-btn py-2 px-1 rounded-xl font-black border-2 text-xs sm:text-sm ${active ? 'bg-indigo-600 text-white border-indigo-700 shadow' : 'bg-white text-slate-700 border-slate-300'}`;
       });
 
+      // 子選項
       const subBox = document.getElementById('modeSubOptionBox');
       if (setupState.mode === 'rounds') {
         subBox.innerHTML = `
           <div class="text-xs font-bold text-slate-600 mb-1.5">選擇總回合數（結束依總資產排名）：</div>
           <div class="grid grid-cols-3 gap-2">
             ${[20, 40, 60].map(r => `
-              <button type="button" onclick="setRoundsLimit(${r})" class="py-1.5 rounded-lg font-black text-xs border-2 ${setupState.roundsLimit === r ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'}">${r} 回合</button>
+              <button onclick="setRoundsLimit(${r})" class="py-1.5 rounded-lg font-black text-xs border-2 ${setupState.roundsLimit === r ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'}">${r} 回合</button>
             `).join('')}
           </div>`;
       } else if (setupState.mode === 'time') {
@@ -847,18 +838,20 @@
           <div class="text-xs font-bold text-slate-600 mb-1.5">選擇倒數時間（歸零後完成當前回合即結算）：</div>
           <div class="grid grid-cols-3 gap-2">
             ${[15, 20, 30, 45].map(m => `
-              <button type="button" onclick="setTimeLimit(${m})" class="py-1.5 rounded-lg font-black text-xs border-2 ${setupState.timeLimitMin === m ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'}">${m} 分鐘</button>
+              <button onclick="setTimeLimit(${m})" class="py-1.5 rounded-lg font-black text-xs border-2 ${setupState.timeLimitMin === m ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'}">${m} 分鐘</button>
             `).join('')}
           </div>`;
       } else {
         subBox.innerHTML = `<div class="text-xs font-bold text-slate-600">♾️ 玩到只剩 1 位玩家未破產為止！</div>`;
       }
 
+      // 初始現金
       document.querySelectorAll('.cash-btn').forEach(btn => {
         const active = Number(btn.dataset.cash) === setupState.startCash;
         btn.className = `cash-btn py-2 rounded-xl font-black border-2 text-sm ${active ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-slate-700 border-slate-300'}`;
       });
 
+      // 玩家列表
       const list = document.getElementById('playerSetupList');
       list.innerHTML = '';
       for (let i = 0; i < setupState.playerCount; i++) {
@@ -885,6 +878,7 @@
         });
       });
 
+      // 檢查自動存檔
       try {
         const raw = localStorage.getItem(SAVE_AUTO_KEY);
         const banner = document.getElementById('autoSaveBanner');
@@ -902,6 +896,9 @@
     window.setRoundsLimit = (r) => { setupState.roundsLimit = r; renderSetupScreen(); };
     window.setTimeLimit = (m) => { setupState.timeLimitMin = m; renderSetupScreen(); };
 
+    // =========================================================================
+    // 5. 遊戲初始化與渲染
+    // =========================================================================
     function startNewGame() {
       SoundEngine.ensureCtx();
       SoundEngine.startMusic();
@@ -927,6 +924,7 @@
         round: 1,
         currentPlayerIdx: 0,
         players,
+        // 屬性擁有權：key 為 tileId -> { ownerId, houses }
         props: {},
         logs: ['🎮 遊戲開始！祝福大家環島愉快、賺大錢又學知識！'],
         timeUpPending: false,
@@ -939,7 +937,6 @@
     }
 
     function enterGameScreen() {
-      document.body.classList.add('in-game');
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('gameScreen').classList.remove('hidden');
       document.getElementById('btnNewGameHeader').classList.remove('hidden');
@@ -965,20 +962,26 @@
       }, 1000);
     }
 
+    // 計算 28 格在 8x8 方框外圍的 CSS Grid 座標 (順時針：左下角為 0)
     function getTileGridPos(id) {
       if (id <= 7) {
+        // 下排（右到左：row 8, col 8..1）
         return { row: 8, col: 8 - id };
       } else if (id <= 14) {
+        // 左排（下到上：row 8..1, col 1）
         return { row: 8 - (id - 7), col: 1 };
       } else if (id <= 21) {
+        // 上排（左到右：row 1, col 1..8）
         return { row: 1, col: 1 + (id - 14) };
       } else {
+        // 右排（上到下：row 1..7, col 8）
         return { row: 1 + (id - 21), col: 8 };
       }
     }
 
     function buildBoardDOM() {
       const board = document.getElementById('boardGrid');
+      // 保留 board-center
       board.querySelectorAll('.tile').forEach(el => el.remove());
 
       BOARD_TILES.forEach(tile => {
@@ -1099,6 +1102,7 @@
       if (!gameState) return;
       updateStatusBadge();
 
+      // 清除格子高亮與玩家棋子
       BOARD_TILES.forEach(t => {
         document.getElementById(`tile-tokens-${t.id}`).innerHTML = '';
         document.getElementById(`tile-${t.id}`).classList.remove('highlight-active');
@@ -1117,6 +1121,7 @@
         }
       });
 
+      // 繪製所有未破產玩家的棋子
       gameState.players.forEach((p, idx) => {
         if (p.bankrupt) return;
         const ch = getPlayerChar(p);
@@ -1127,6 +1132,7 @@
         document.getElementById(`tile-tokens-${p.pos}`).appendChild(token);
       });
 
+      // 高亮當前玩家所在格
       const cur = gameState.players[gameState.currentPlayerIdx];
       if (cur && !cur.bankrupt) {
         const ch = getPlayerChar(cur);
@@ -1142,6 +1148,7 @@
         document.getElementById('centerCash').textContent = `$${cur.cash.toLocaleString()}`;
       }
 
+      // 玩家狀態面板
       const panel = document.getElementById('playersPanel');
       panel.innerHTML = gameState.players.map((p, idx) => {
         const ch = getPlayerChar(p);
@@ -1153,21 +1160,21 @@
           });
         const isCurrent = idx === gameState.currentPlayerIdx && !gameState.gameOver;
         return `
-          <div class="rounded-xl p-2 sm:p-2.5 border-2 transition ${isCurrent ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50 border-slate-200'} ${p.bankrupt ? 'opacity-50 grayscale' : ''}">
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-base sm:text-lg text-white shrink-0 border border-white shadow-sm" style="background:${ch.color}">${ch.emoji}</div>
+          <div class="rounded-xl p-2.5 border-2 transition ${isCurrent ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50 border-slate-200'} ${p.bankrupt ? 'opacity-50 grayscale' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-lg text-white shrink-0 border border-white shadow-sm" style="background:${ch.color}">${ch.emoji}</div>
                 <div class="min-w-0">
-                  <div class="font-black text-[11px] sm:text-xs text-slate-800 truncate">${p.name} ${isCurrent ? '◀' : ''} ${p.bankrupt ? '(破產)' : ''}</div>
-                  <div class="text-[9px] sm:text-[10px] font-bold" style="color:${ch.color}">${ch.name}</div>
+                  <div class="font-black text-xs text-slate-800 truncate">${p.name} ${isCurrent ? '◀' : ''} ${p.bankrupt ? '(破產)' : ''}</div>
+                  <div class="text-[10px] font-bold" style="color:${ch.color}">${ch.name}</div>
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <div class="text-[11px] sm:text-xs font-black text-emerald-700">$${p.cash.toLocaleString()}</div>
-                <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">總資產 $${calcPlayerNetWorth(p).toLocaleString()}</div>
+                <div class="text-xs font-black text-emerald-700">$${p.cash.toLocaleString()}</div>
+                <div class="text-[10px] text-slate-500 font-bold">總資產 $${calcPlayerNetWorth(p).toLocaleString()}</div>
               </div>
             </div>
-            <div class="mt-1 text-[9px] sm:text-[10px] text-slate-600 leading-tight truncate lg:whitespace-normal">
+            <div class="mt-1.5 text-[10px] text-slate-600 leading-tight">
               <span class="font-bold">持有：</span>${ownedNames.length ? ownedNames.join('、') : '尚無土地'}
             </div>
           </div>
@@ -1179,6 +1186,7 @@
       logBox.innerHTML = gameState.logs.map(l => `<div>• ${l}</div>`).join('');
     }
 
+    // 查看格子詳情
     function inspectTile(tileId) {
       const tile = BOARD_TILES[tileId];
       const prop = gameState.props[tileId];
@@ -1190,7 +1198,7 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-sm">
             <div><b>區域：</b>${REGIONS[tile.region].name}</div>
             <div><b>擁有者：</b>${ownerName}</div>
-            <div><b>地價：</b>$${tile.price} <b>每層蓋房費：</b>$${tile.houseCost}</div>
+            <div><b>地價：</b>$${tile.price}　<b>每層蓋房費：</b>$${tile.houseCost}</div>
             <div><b>目前樓層：</b>${rentInfo.houses} / 5 層</div>
             <div class="pt-1 border-t border-slate-200 text-indigo-700 font-bold">
               租金算式：底價 $${rentInfo.base} + 20%×${rentInfo.houses}層 ($${rentInfo.houseAdd})${rentInfo.monopoly ? ' × 1.5 (同區全收加成)' : ''} = <b>$${rentInfo.total}</b>
@@ -1219,6 +1227,9 @@
       });
     }
 
+    // =========================================================================
+    // 6. 彈窗系統
+    // =========================================================================
     function openModal({ icon, title, subtitle, bodyHtml, buttons }) {
       document.getElementById('modalIcon').textContent = icon;
       document.getElementById('modalTitle').textContent = title;
@@ -1228,7 +1239,6 @@
       btnBox.innerHTML = '';
       buttons.forEach(b => {
         const btn = document.createElement('button');
-        btn.type = 'button';
         btn.textContent = b.text;
         const styleMap = {
           primary: 'bg-blue-600 hover:bg-blue-700 text-white border-b-2 border-blue-900',
@@ -1247,6 +1257,9 @@
       document.getElementById('actionModal').classList.add('hidden');
     }
 
+    // =========================================================================
+    // 7. 付款、找零、變賣與破產邏輯
+    // =========================================================================
     function giveMoney(player, amount, reason) {
       player.cash += amount;
       SoundEngine.sfxCoin();
@@ -1254,9 +1267,11 @@
       addLog(`💰 ${player.name} ${reason}，獲得 $${amount}！`);
     }
 
+    // 自動變賣房子/半價賣地處理現金不足
     function chargeMoney(player, amount, reason, receiver = null) {
       if (amount <= 0) return true;
       if (player.cash < amount) {
+        // 嘗試變賣房子
         const ownedIds = Object.keys(gameState.props).map(Number).filter(id => gameState.props[id].ownerId === player.id);
         for (const tid of ownedIds) {
           const tile = BOARD_TILES[tid];
@@ -1267,6 +1282,7 @@
             addLog(`🏚️ ${player.name} 變賣「${tile.name}」1層房，回收 $${refund}`);
           }
         }
+        // 若仍不足，半價抵押土地回銀行
         for (const tid of ownedIds) {
           if (player.cash >= amount) break;
           const tile = BOARD_TILES[tid];
@@ -1285,6 +1301,7 @@
 
       if (actualPaid < amount) {
         player.bankrupt = true;
+        // 釋放所有土地
         Object.keys(gameState.props).forEach(tid => {
           if (gameState.props[tid].ownerId === player.id) delete gameState.props[tid];
         });
@@ -1294,6 +1311,9 @@
       return true;
     }
 
+    // =========================================================================
+    // 8. 快節奏擲骰與回合流程
+    // =========================================================================
     function handleRollDice() {
       if (isBusy || !gameState || gameState.gameOver) return;
       SoundEngine.ensureCtx();
@@ -1307,6 +1327,7 @@
       let ticks = 0;
       const finalRoll = Math.floor(Math.random() * 6) + 1;
 
+      // 約 0.45 秒快節奏擲骰
       const rollTimer = setInterval(() => {
         renderDiceFace(Math.floor(Math.random() * 6) + 1);
         SoundEngine.sfxDice();
@@ -1318,6 +1339,7 @@
           document.getElementById('gameMessage').textContent = `${cur.name} 擲出了 ${finalRoll} 點！`;
           addLog(`🎲 ${cur.name} 擲出了 ${finalRoll} 點。`);
 
+          // 被動技能：戴資穎 / 李洋
           if (cur.charId === 'tai' && finalRoll === 6) {
             giveMoney(cur, 100, '戴資穎技能（擲出6點）');
           }
@@ -1337,6 +1359,7 @@
         player.pos = (player.pos + 1) % BOARD_TILES.length;
         SoundEngine.sfxStep();
 
+        // 經過起點
         if (player.pos === 0 && oldPos !== 0) {
           const bonus = player.charId === 'teresa' ? 1300 : 1000;
           giveMoney(player, bonus, player.charId === 'teresa' ? '經過起點＋鄧麗君技能' : '經過起點');
@@ -1347,7 +1370,7 @@
           clearInterval(stepTimer);
           setTimeout(() => handleTileLanding(player), 180);
         }
-      }, 130);
+      }, 130); // 每格約 0.13 秒，明快流暢
     }
 
     function handleTileLanding(player) {
@@ -1375,9 +1398,11 @@
       }
     }
 
+    // 處理城市或國道
     function handlePropertyTile(player, tile) {
       const prop = gameState.props[tile.id];
 
+      // 1. 無主之地：可購買
       if (!prop) {
         const discount = player.charId === 'lin' ? 0.9 : 1;
         const price = Math.round(tile.price * discount);
@@ -1409,6 +1434,7 @@
         return;
       }
 
+      // 2. 自己的城市：可蓋房
       if (prop.ownerId === player.id) {
         if (tile.type === 'city' && prop.houses < 5) {
           const discount = player.charId === 'kuo' ? 0.9 : 1;
@@ -1446,6 +1472,7 @@
         return;
       }
 
+      // 3. 別人的土地：付過路費
       const owner = gameState.players[prop.ownerId];
       let toll = 0;
       let detail = '';
@@ -1453,6 +1480,7 @@
         const info = getCityRentDetails(tile.id);
         toll = info.total;
         detail = `底價 $${info.base} + 20%×${info.houses}層 ($${info.houseAdd})${info.monopoly ? ' × 1.5 (同區加成)' : ''} = $${toll}`;
+        // 鄧麗君技能：25% 機率多 $50 打賞
         if (owner.charId === 'teresa' && Math.random() < 0.25) {
           toll += 50;
           detail += ' + $50 (鄧麗君魅力打賞!)';
@@ -1486,6 +1514,7 @@
       });
     }
 
+    // 處理高鐵轉運站
     function handleHsrTile(player) {
       const canPay = player.cash >= 100;
       const optionsHtml = BOARD_TILES.map(t => `<option value="${t.id}">${t.id}. ${t.name}</option>`).join('');
@@ -1515,6 +1544,7 @@
       });
     }
 
+    // 處理機會 / 命運 3選1 問答
     function handleQuizTile(player, type) {
       const pool = type === 'chance' ? CHANCE_QUIZ : FATE_QUIZ;
       const quiz = pool[Math.floor(Math.random() * pool.length)];
@@ -1528,7 +1558,7 @@
           <div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-200 font-black text-base text-slate-800">${quiz.q}</div>
           <div id="quizOptionsWrap" class="grid grid-cols-1 gap-2 mt-2">
             ${quiz.opts.map((opt, i) => `
-              <button type="button" data-ans="${i}" class="quiz-opt-btn btn-game w-full text-left px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border-2 border-slate-300 font-bold text-slate-800">
+              <button data-ans="${i}" class="quiz-opt-btn btn-game w-full text-left px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border-2 border-slate-300 font-bold text-slate-800">
                 ${['A', 'B', 'C'][i]}. ${opt}
               </button>
             `).join('')}
@@ -1564,7 +1594,6 @@
           const btnBox = document.getElementById('modalButtons');
           btnBox.innerHTML = '';
           const okBtn = document.createElement('button');
-          okBtn.type = 'button';
           okBtn.textContent = '繼續遊戲';
           okBtn.className = 'btn-game px-5 py-2 rounded-xl bg-blue-600 text-white font-black text-sm';
           okBtn.addEventListener('click', () => { closeModal(); finishTurn(); });
@@ -1573,13 +1602,16 @@
       });
     }
 
+    // 結束目前玩家回合、換下一位、檢查勝負與自動存檔
     function finishTurn() {
+      // 檢查無止盡制是否只剩 1 人
       const alive = gameState.players.filter(p => !p.bankrupt);
       if (alive.length <= 1) {
         endGame('只剩最後 1 位未破產的玩家獲勝！');
         return;
       }
 
+      // 找下一位未破產玩家
       let nextIdx = gameState.currentPlayerIdx;
       let wrapped = false;
       for (let i = 0; i < gameState.players.length; i++) {
@@ -1589,10 +1621,12 @@
       }
 
       if (wrapped) {
+        // 時間制到期結算
         if (gameState.mode === 'time' && gameState.timeUpPending) {
           endGame('設定的遊戲時間已結束！依總資產排名。');
           return;
         }
+        // 回合制結算
         if (gameState.mode === 'rounds' && gameState.round >= gameState.roundsLimit) {
           endGame(`已完成全部 ${gameState.roundsLimit} 回合！依總資產排名。`);
           return;
@@ -1637,6 +1671,9 @@
       renderAll();
     }
 
+    // =========================================================================
+    // 9. 存檔與讀檔 (localStorage)
+    // =========================================================================
     function autoSave() {
       if (!gameState || gameState.gameOver) return;
       try {
@@ -1666,8 +1703,8 @@
             </div>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button type="button" data-save="${i}" class="slot-save-btn btn-game px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-black" ${!gameState ? 'disabled' : ''}>儲存</button>
-            <button type="button" data-load="${i}" class="slot-load-btn btn-game px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black" ${!data ? 'disabled' : ''}>讀取</button>
+            <button data-save="${i}" class="slot-save-btn btn-game px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-black" ${!gameState ? 'disabled' : ''}>儲存</button>
+            <button data-load="${i}" class="slot-load-btn btn-game px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black" ${!data ? 'disabled' : ''}>讀取</button>
           </div>
         `;
         list.appendChild(card);
@@ -1698,11 +1735,64 @@
       document.getElementById('saveModal').classList.remove('hidden');
     }
 
+    // =========================================================================
+    // 10. 事件綁定與啟動
+    // =========================================================================
+    document.querySelectorAll('.cnt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setupState.playerCount = Number(btn.dataset.count);
+        renderSetupScreen();
+      });
+    });
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setupState.mode = btn.dataset.mode;
+        renderSetupScreen();
+      });
+    });
+    document.querySelectorAll('.cash-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setupState.startCash = Number(btn.dataset.cash);
+        renderSetupScreen();
+      });
+    });
+    document.getElementById('btnRerollChars').addEventListener('click', rerollCharacters);
+    document.getElementById('btnStartGame').addEventListener('click', startNewGame);
+    document.getElementById('btnRollDice').addEventListener('click', handleRollDice);
+
+    document.getElementById('btnResumeAutoSave').addEventListener('click', () => {
+      const raw = localStorage.getItem(SAVE_AUTO_KEY);
+      if (raw) {
+        gameState = JSON.parse(raw);
+        isBusy = false;
+        SoundEngine.ensureCtx();
+        SoundEngine.startMusic();
+        enterGameScreen();
+      }
+    });
+
+    document.getElementById('btnMusicToggle').addEventListener('click', e => {
+      const on = SoundEngine.toggleMusic();
+      e.target.textContent = on ? '🎵 音樂：開' : '🎵 音樂：關';
+    });
+    document.getElementById('btnSfxToggle').addEventListener('click', e => {
+      const on = SoundEngine.toggleSfx();
+      e.target.textContent = on ? '🔊 音效：開' : '🔊 音效：關';
+    });
+    document.getElementById('btnSaveLoadOpen').addEventListener('click', openSaveModal);
+    document.getElementById('btnCloseSaveModal').addEventListener('click', () => {
+      document.getElementById('saveModal').classList.add('hidden');
+    });
+    document.getElementById('btnCloseMoneyToast').addEventListener('click', () => {
+      clearTimeout(moneyToastTimer);
+      clearInterval(moneyCountdownInterval);
+      document.getElementById('moneyModal').classList.add('hidden');
+    });
+
     function backToSetup() {
       if (timerInterval) clearInterval(timerInterval);
       gameState = null;
       isBusy = false;
-      document.body.classList.remove('in-game');
       document.getElementById('endModal').classList.add('hidden');
       document.getElementById('gameScreen').classList.add('hidden');
       document.getElementById('btnNewGameHeader').classList.add('hidden');
@@ -1711,74 +1801,13 @@
       renderSetupScreen();
     }
 
-    // 統一在 DOMContentLoaded 後安全綁定事件並初始化
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        document.querySelectorAll('.cnt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            setupState.playerCount = Number(btn.dataset.count);
-            renderSetupScreen();
-          });
-        });
-        document.querySelectorAll('.mode-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            setupState.mode = btn.dataset.mode;
-            renderSetupScreen();
-          });
-        });
-        document.querySelectorAll('.cash-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            setupState.startCash = Number(btn.dataset.cash);
-            renderSetupScreen();
-          });
-        });
-        document.getElementById('btnRerollChars').addEventListener('click', rerollCharacters);
-        document.getElementById('btnStartGame').addEventListener('click', startNewGame);
-        document.getElementById('btnRollDice').addEventListener('click', handleRollDice);
+    document.getElementById('btnNewGameHeader').addEventListener('click', backToSetup);
+    document.getElementById('btnEndRestart').addEventListener('click', backToSetup);
 
-        document.getElementById('btnResumeAutoSave').addEventListener('click', () => {
-          const raw = localStorage.getItem(SAVE_AUTO_KEY);
-          if (raw) {
-            gameState = JSON.parse(raw);
-            isBusy = false;
-            SoundEngine.ensureCtx();
-            SoundEngine.startMusic();
-            enterGameScreen();
-          }
-        });
-
-        document.getElementById('btnMusicToggle').addEventListener('click', e => {
-          const on = SoundEngine.toggleMusic();
-          e.target.textContent = on ? '🎵 音樂：開' : '🎵 音樂：關';
-        });
-        document.getElementById('btnSfxToggle').addEventListener('click', e => {
-          const on = SoundEngine.toggleSfx();
-          e.target.textContent = on ? '🔊 音效：開' : '🔊 音效：關';
-        });
-        document.getElementById('btnSaveLoadOpen').addEventListener('click', openSaveModal);
-        document.getElementById('btnCloseSaveModal').addEventListener('click', () => {
-          document.getElementById('saveModal').classList.add('hidden');
-        });
-        document.getElementById('btnCloseMoneyToast').addEventListener('click', () => {
-          clearTimeout(moneyToastTimer);
-          clearInterval(moneyCountdownInterval);
-          document.getElementById('moneyModal').classList.add('hidden');
-        });
-
-        document.getElementById('btnNewGameHeader').addEventListener('click', backToSetup);
-        document.getElementById('btnEndRestart').addEventListener('click', backToSetup);
-
-        renderDiceFace(1);
-        initSetupPlayers();
-        renderSetupScreen();
-      } catch (err) {
-        const b = document.getElementById('debugErrorBanner');
-        if (b) {
-          b.classList.remove('hidden');
-          b.textContent = `初始化失敗：${err.message}`;
-        }
-      }
-    });
+    // 啟動
+    renderDiceFace(1);
+    initSetupPlayers();
+    renderSetupScreen();
   </script>
 </body>
 </html>
